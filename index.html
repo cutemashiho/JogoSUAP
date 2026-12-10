@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1458">
+<title>SUAP | Show Universitário de Avatares Primorosos</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="shell hero-inner">
+    <h1>Seja bem-vindo ao seu <strong>SUAP</strong></h1>
+    <p class="show-name">Show Universitário de Avatares Primorosos</p>
+    <p class="hero-line">Luzes acesas! Monte seu visual e entre em cena.</p>
+  </div>
+</header>
+<main class="shell">
+  <div class="studio">
+    <section class="card avatar-card" aria-labelledby="avatar-title">
+      <h2 id="avatar-title">Palco do avatar</h2>
+      <div class="stage">
+        <div class="stage-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <canvas id="avatar" width="320" height="320" role="img" aria-label="Prévia do seu avatar sob os refletores"></canvas>
+      </div>
+      <details open><summary>Camarim <span>Personalize sua aparência</span></summary><div id="appearance" class="fields"></div></details>
+    </section>
+
+    <section class="card boxes" aria-labelledby="boxes-title">
+      <div class="section-head"><h2 id="boxes-title">Caixas-surpresa</h2><strong id="count">0 / 50</strong></div>
+      <progress id="progress" max="50" value="0" aria-label="Itens desbloqueados"></progress>
+      <div class="reveal" id="reveal">
+        <div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="gift" class="gift" aria-hidden="true"><i></i><b></b></div>
+        <canvas id="reward" width="320" height="320" hidden aria-hidden="true"></canvas>
+        <strong id="result" role="status" aria-live="polite">A primeira surpresa está pronta para entrar em cena!</strong>
+      </div>
+      <form id="redeem" novalidate>
+        <label for="code">Código da caixa</label>
+        <div class="input-row"><input id="code" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="1" aria-describedby="hint feedback"><button id="open" type="submit">Abrir caixa</button></div>
+        <p id="hint"></p>
+        <p id="feedback" role="status"></p>
+      </form>
+    </section>
+  </div>
+
+  <section class="card collection" aria-labelledby="wardrobe-title">
+    <h2 id="wardrobe-title">Guarda-roupa</h2>
+    <p id="wardrobe-help">As roupas e os acessórios aparecem aqui quando você abre as caixas.</p>
+    <div id="wardrobe" class="fields"></div>
+  </section>
+</main>
+<footer>
+  <div class="shell footer-inner">
+    <div><strong>O palco é seu!</strong><p>Experimente novas combinações e volte para abrir a próxima caixa.</p></div>
+    <p id="save-note">Seu progresso fica salvo neste navegador.</p>
+  </div>
+</footer>
+</body>
+</html>
